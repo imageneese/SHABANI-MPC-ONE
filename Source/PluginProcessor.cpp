@@ -475,7 +475,12 @@ void ShabaniAudioProcessor::startAnalysis (SampleData::Ptr s)
     analyzer = std::make_unique<AnalyzerThread> (*this, s);
     analyzer->startThread();
 }
-
+AnalyzerThread::AnalyzerThread (ShabaniAudioProcessor& p, SampleData::Ptr s)
+    : juce::Thread ("SHABANI Analyzer"),
+      owner (p),
+      sample (std::move (s))
+{
+}
 void AnalyzerThread::run()
 {
     if (sample == nullptr || sample->length < 64) return;
