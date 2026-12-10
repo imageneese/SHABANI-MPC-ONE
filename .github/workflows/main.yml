@@ -1,0 +1,27 @@
+
+name: Build SHABANI MPC ONE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Configure project
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DSHABANI_BUILD_TESTS=OFF
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target SHABANI_MPC_ONE_VST3 --parallel 2
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHABANI-MPC-ONE-macOS
+          path: build/SHABANI_MPC_ONE_artefacts/Release/VST3/SHABANI MPC ONE.vst3
