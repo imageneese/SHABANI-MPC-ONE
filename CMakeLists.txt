@@ -44,7 +44,6 @@ target_compile_definitions(SHABANI_MPC_ONE PUBLIC
 target_link_libraries(SHABANI_MPC_ONE
     PRIVATE
         juce::juce_audio_utils
-        juce::juce_recommended_lto_flags
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_warning_flags)
